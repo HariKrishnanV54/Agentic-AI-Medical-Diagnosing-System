@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Assistant System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa', 100: '#ccfbf1', 200: '#99f6e4', 300: '#5eead4', 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59', 900: '#134e4a'
+                        },
+                        accent: { 50: '#ecfeff', 100: '#cffafe', 500: '#06b6d4', 600: '#0891b2' },
+                        surface: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0' }
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2px rgba(0,0,0,0.04)',
+                        'card': '0 1px 3px 0 rgba(0,0,0,0.05), 0 1px 2px -1px rgba(0,0,0,0.05)',
+                        'card-hover': '0 10px 40px -10px rgba(13, 148, 136, 0.15), 0 4px 12px -4px rgba(0,0,0,0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: #e8f6f4;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='rgba(13,148,136,0.22)' d='M0,192L48,181.3C96,171,192,149,288,165.3C384,181,480,235,576,234.7C672,235,768,181,864,165.3C960,149,1056,171,1152,181.3C1248,192,1344,192,1392,192L1440,192L1440,320L0,320Z'/%3E%3Cpath fill='rgba(6,182,212,0.18)' d='M0,256L48,245.3C96,235,192,213,288,218.7C384,224,480,256,576,245.3C672,235,768,181,864,170.7C960,160,1056,192,1152,208C1248,224,1344,224,1392,224L1440,224L1440,320L0,320Z'/%3E%3Cpath fill='rgba(45,212,191,0.15)' d='M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,144C672,149,768,203,864,208C960,213,1056,171,1152,154.7C1248,139,1344,149,1392,154.7L1440,160L1440,320L0,320Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 280'%3E%3Cpath fill='rgba(13,148,136,0.12)' d='M0,96L60,112C120,128,240,160,360,154.7C480,149,600,107,720,96C840,85,960,107,1080,122.7C1200,139,1320,149,1380,154.7L1440,160L1440,0L0,0Z'/%3E%3Cpath fill='rgba(6,182,212,0.08)' d='M0,64L60,69.3C120,75,240,85,360,90.7C480,96,600,96,720,85.3C840,75,960,53,1080,58.7C1200,64,1320,96,1380,112L1440,128L1440,0L0,0Z'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 100% 80% at 70% -10%, rgba(13, 148, 136, 0.2), transparent 50%),
+                radial-gradient(ellipse 80% 60% at -10% 50%, rgba(6, 182, 212, 0.14), transparent 45%),
+                radial-gradient(ellipse 60% 80% at 100% 100%, rgba(13, 148, 136, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
+            background-size: 100% 45vh, 100% 35vh, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+            background-position: bottom center, top center, 0 0, 0 0, 0 0, 0 0;
+            background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat;
+        }
+        .nav-item { transition: all 0.2s ease; border-left: 3px solid transparent; }
+        .nav-item.active { background: linear-gradient(135deg, rgba(13, 148, 136, 0.12) 0%, rgba(13, 148, 136, 0.06) 100%); color: #0d9488; border-left-color: #0d9488; }
+        .nav-item:not(.active):hover { background: rgba(241, 245, 249, 0.8); color: #0f766e; }
+        .action-card { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .action-card:hover { transform: translateY(-4px); box-shadow: 0 10px 40px -10px rgba(13, 148, 136, 0.2), 0 4px 12px -4px rgba(0,0,0, 0.06); }
+        .action-card:hover .action-arrow { transform: translateX(4px); opacity: 1; }
+        .message.user span { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: white; }
+        .message.bot span { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+        .typing-dots span { animation: typing-bounce 1.4s ease-in-out infinite both; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing-bounce { 0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; } 40% { transform: scale(1.2); opacity: 1; } }
+        #sidebar { transition: transform 0.25s ease, width 0.25s ease; }
+        @media (max-width: 767px) { #sidebar.sidebar-hidden { transform: translateX(-100%); } }
+        @media (min-width: 768px) { #sidebar.sidebar-hidden { transform: none; } }
+        .sidebar-backdrop.visible { opacity: 1; pointer-events: auto; }
+        .sidebar-brand { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white/95 backdrop-blur-sm border-r border-slate-200/80 flex flex-col sidebar-hidden shadow-soft">
+        <div class="p-6 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl sidebar-brand flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-500/25">D</div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-lg tracking-tight">Doctor Assistant</h1>
+                    <p class="text-xs text-slate-500 font-medium">Patient Portal</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+            <a href="#" data-view="dashboard" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5 active">
+                <span class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></span>
+                Dashboard
+            </a>
+            <a href="#" data-view="chat" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-primary-50 flex items-center justify-center text-primary-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></span>
+                Chat with Assistant
+            </a>
+            <a href="#" data-view="lab" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
+                Lab Report
+            </a>
+            <a href="#" data-view="scan" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
+                Scan Result
+            </a>
+            <a href="/my_medication" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.82c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
+                My Medication
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-100">
+            <a href="/logout" class="block text-center text-sm font-medium text-slate-500 hover:text-primary-600 transition">Log out</a>
+        </div>
+    </aside>
+
+    <!-- Mobile menu button -->
+    <button id="menuToggle" type="button" class="md:hidden fixed top-5 left-5 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-soft text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div id="sidebarBackdrop" class="md:hidden fixed inset-0 z-30 bg-slate-900/50 opacity-0 pointer-events-none transition-opacity duration-200 sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main content -->
+    <main class="md:ml-72 min-h-screen flex flex-col">
+        <div class="flex-1 p-6 pt-24 md:pt-8 md:max-w-4xl md:mx-auto w-full">
+
+            <!-- Dashboard view -->
+            <div id="view-dashboard" class="view space-y-10">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Welcome back</h2>
+                    <p class="text-slate-500 mt-1.5 text-[15px]">Choose how you d like to continue. We re here to help.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <button type="button" data-goto="chat" class="action-card group text-left p-6 bg-white rounded-2xl border border-slate-200/80 shadow-card hover:border-primary-200/80 relative overflow-hidden">
+                        <span class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary-400 to-primary-600 rounded-l-2xl opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                        <div class="w-14 h-14 rounded-2xl bg-primary-50 flex items-center justify-center text-primary-600 mb-5 group-hover:bg-primary-100 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-lg">Chat with Assistant</h3>
+                        <p class="text-slate-500 text-sm mt-1.5 leading-relaxed">Describe your symptoms and get guidance from our AI assistant.</p>
+                        <span class="inline-flex items-center gap-2 text-primary-600 font-semibold text-sm mt-4">
+                            Get started
+                            <svg class="w-4 h-4 action-arrow opacity-80 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" data-goto="lab" class="action-card group text-left p-6 bg-white rounded-2xl border border-slate-200/80 shadow-card hover:border-indigo-200/80 relative overflow-hidden">
+                        <span class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-indigo-400 to-indigo-600 rounded-l-2xl opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 mb-5 group-hover:bg-indigo-100 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-lg">Lab Report Analyzer</h3>
+                        <p class="text-slate-500 text-sm mt-1.5 leading-relaxed">Upload a lab report image for analysis and follow-up with your care team.</p>
+                        <span class="inline-flex items-center gap-2 text-indigo-600 font-semibold text-sm mt-4">
+                            Get started
+                            <svg class="w-4 h-4 action-arrow opacity-80 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </button>
+                    <button type="button" data-goto="scan" class="action-card group text-left p-6 bg-white rounded-2xl border border-slate-200/80 shadow-card hover:border-amber-200/80 relative overflow-hidden">
+                        <span class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-amber-400 to-amber-600 rounded-l-2xl opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600 mb-5 group-hover:bg-amber-100 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-lg">Scan Result Analyzer</h3>
+                        <p class="text-slate-500 text-sm mt-1.5 leading-relaxed">Upload scan or imaging results for review and next steps.</p>
+                        <span class="inline-flex items-center gap-2 text-amber-600 font-semibold text-sm mt-4">
+                            Get started
+                            <svg class="w-4 h-4 action-arrow opacity-80 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </button>
+                    <a href="/my_medication" class="action-card group block text-left p-6 bg-white rounded-2xl border border-slate-200/80 shadow-card hover:border-emerald-200/80 relative overflow-hidden">
+                        <span class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-emerald-400 to-emerald-600 rounded-l-2xl opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-5 group-hover:bg-emerald-100 transition-colors">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.82c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-lg">My Medication</h3>
+                        <p class="text-slate-500 text-sm mt-1.5 leading-relaxed">View your approved medication and doctor s notes.</p>
+                        <span class="inline-flex items-center gap-2 text-emerald-600 font-semibold text-sm mt-4">
+                            View medication
+                            <svg class="w-4 h-4 action-arrow opacity-80 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Chat view -->
+            <div id="view-chat" class="view hidden flex flex-col h-[calc(100vh-6rem)] md:h-[calc(100vh-4rem)]">
+                <div class="flex items-center gap-4 mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 flex items-center justify-center text-primary-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-xl">Chat with Assistant</h2>
+                        <p class="text-sm text-slate-500">Describe your symptoms responses are for guidance only.</p>
+                    </div>
+                </div>
+                <div id="chatBox" class="flex-1 overflow-y-auto p-5 rounded-2xl bg-slate-100/60 border border-slate-200/80 space-y-3 min-h-[220px]"></div>
+                <div class="mt-5 flex gap-3">
+                    <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 px-5 py-3.5 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 text-slate-800 placeholder-slate-400 text-[15px]" />
+                    <button type="button" onclick="sendMessage()" class="px-6 py-3.5 rounded-xl font-semibold text-white bg-primary-600 hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition shadow-soft hover:shadow-card-hover">
+                        Send
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lab Report view -->
+            <div id="view-lab" class="view hidden">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-xl">Lab Report Analyzer</h2>
+                        <p class="text-sm text-slate-500">Upload a photo of your lab report. It will be shared with your care team.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-6 md:p-8">
+                    <form id="labForm" class="space-y-5" enctype="multipart/form-data" onsubmit="return uploadLabReport(event)">
+                        <label class="block">
+                            <span class="block text-sm font-semibold text-slate-700 mb-2">Select lab report image</span>
+                            <input type="file" id="labFile" accept=".jpg,.jpeg,.png" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 border border-slate-200 rounded-xl bg-slate-50/50 focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition" required />
+                        </label>
+                        <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition shadow-soft">
+                            Analyze report
+                        </button>
+                    </form>
+                    <div id="labResult" class="mt-6 hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm"></div>
+                </div>
+            </div>
+
+            <!-- Scan Result view -->
+            <div id="view-scan" class="view hidden">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-xl">Scan Result Analyzer</h2>
+                        <p class="text-sm text-slate-500">Upload a photo of your scan or imaging result for review.</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-6 md:p-8">
+                    <form id="scanForm" class="space-y-5" enctype="multipart/form-data" onsubmit="return uploadScanResult(event)">
+                        <label class="block">
+                            <span class="block text-sm font-semibold text-slate-700 mb-2">Select scan image</span>
+                            <input type="file" id="scanFile" accept=".jpg,.jpeg,.png" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 border border-slate-200 rounded-xl bg-slate-50/50 focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition" required />
+                        </label>
+                        <button type="submit" class="w-full py-3.5 rounded-xl font-semibold text-white bg-amber-600 hover:bg-amber-700 focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 transition shadow-soft">
+                            Analyze scan
+                        </button>
+                    </form>
+                    <div id="scanResult" class="mt-6 hidden p-5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-sm"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        window.__USER_ID__ = "user1";
+        // Navigation
+        const views = ['dashboard', 'chat', 'lab', 'scan'];
+        function showView(name) {
+            views.forEach(v => {
+                const el = document.getElementById('view-' + v);
+                const nav = document.querySelector('[data-view="' + v + '"]');
+                if (el) el.classList.toggle('hidden', v !== name);
+                if (nav) nav.classList.toggle('active', v === name);
+            });
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('sidebar-hidden');
+            }
+        }
+        document.querySelectorAll('.nav-item[data-view]').forEach(el => {
+            el.addEventListener('click', e => {
+                e.preventDefault();
+                showView(el.getAttribute('data-view'));
+            });
+        });
+        document.querySelectorAll('[data-goto]').forEach(el => {
+            el.addEventListener('click', () => showView(el.getAttribute('data-goto')));
+        });
+
+        function setSidebarOpen(open) {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            if (open) {
+                sidebar.classList.remove('sidebar-hidden');
+                backdrop.classList.add('visible');
+            } else {
+                sidebar.classList.add('sidebar-hidden');
+                backdrop.classList.remove('visible');
+            }
+        }
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            const isHidden = document.getElementById('sidebar').classList.contains('sidebar-hidden');
+            setSidebarOpen(isHidden);
+        });
+        document.getElementById('sidebarBackdrop').addEventListener('click', () => setSidebarOpen(false));
+
+        // Chat
+        const socket = new WebSocket("ws://localhost:8000/ws");
+
+        function showChatLoading() {
+            const chatBox = document.getElementById('chatBox');
+            const loading = document.getElementById('chatLoading');
+            if (loading) return;
+            const div = document.createElement('div');
+            div.id = 'chatLoading';
+            div.className = 'message bot flex justify-start';
+            div.setAttribute('aria-live', 'polite');
+            div.innerHTML = '<span class="inline-flex items-center gap-1 px-4 py-3 rounded-2xl rounded-bl-md text-sm bg-slate-100 border border-slate-200"><span class="typing-dots inline-flex gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span><span class="w-2 h-2 rounded-full bg-slate-400"></span><span class="w-2 h-2 rounded-full bg-slate-400"></span></span></span>';
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function hideChatLoading() {
+            const loading = document.getElementById('chatLoading');
+            if (loading) loading.remove();
+        }
+
+        socket.onmessage = function(event) {
+            hideChatLoading();
+            const chatBox = document.getElementById('chatBox');
+            let data;
+            try { data = JSON.parse(event.data); } catch (e) { return; }
+            if (data.messages) {
+                const div = document.createElement('div');
+                div.className = 'message bot flex justify-start';
+                div.innerHTML = '<span class="inline-block max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-md text-sm">' + (data.messages.trim().replace(/</g, '&lt;').replace(/>/g, '&gt;')) + '</span>';
+                chatBox.appendChild(div);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        };
+
+        socket.onerror = function() { hideChatLoading(); };
+        socket.onclose = function() { hideChatLoading(); };
+
+        document.getElementById('chatInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+        });
+        function sendMessage() {
+            const chatBox = document.getElementById('chatBox');
+            const chatInput = document.getElementById('chatInput');
+            const selectedUser = window.__USER_ID__;
+            const userMessage = chatInput.value.trim();
+            if (!userMessage || !selectedUser) return;
+            const div = document.createElement('div');
+            div.className = 'message user flex justify-end';
+            div.innerHTML = '<span class="inline-block max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-md text-sm">' + (userMessage.replace(/</g, '&lt;').replace(/>/g, '&gt;')) + '</span>';
+            chatBox.appendChild(div);
+            chatInput.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+            showChatLoading();
+            socket.send(JSON.stringify({ user_id: selectedUser, message: userMessage }));
+        }
+
+        // Lab Report
+        async function uploadLabReport(event) {
+            event.preventDefault();
+            const fileInput = document.getElementById('labFile');
+            const file = fileInput.files[0];
+            if (!file) return false;
+            const resultDiv = document.getElementById('labResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = '<span class="animate-pulse text-indigo-600 font-medium">Uploading and analyzing...</span>';
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const response = await fetch('/analyze_lab_report', { method: 'POST', body: formData });
+                if (!response.ok) throw new Error('Upload failed');
+                resultDiv.innerHTML = '<span class="font-medium text-primary-700">Your lab report has been shared with the diagnosing agent along with the symptoms you provided.</span>';
+            } catch (err) {
+                resultDiv.innerHTML = '<span class="text-red-600">Error: ' + err.message + '</span>';
+            }
+            return false;
+        }
+
+        // Scan Result
+        async function uploadScanResult(event) {
+            event.preventDefault();
+            const fileInput = document.getElementById('scanFile');
+            const file = fileInput.files[0];
+            if (!file) return false;
+            const resultDiv = document.getElementById('scanResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = '<span class="animate-pulse text-amber-600 font-medium">Uploading and analyzing...</span>';
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const response = await fetch('/analyze_scan_result', { method: 'POST', body: formData });
+                if (!response.ok) throw new Error('Upload failed');
+                resultDiv.innerHTML = '<span class="font-medium text-primary-700">Your scan result has been shared with the diagnosing agent along with the symptoms you provided.</span>';
+            } catch (err) {
+                resultDiv.innerHTML = '<span class="text-red-600">Error: ' + err.message + '</span>';
+            }
+            return false;
+        }
+    </script>
+</body>
+</html>

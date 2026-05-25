@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Medication — Doctor Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 800: '#115e59' },
+                        surface: { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0' },
+                        success: { 100: '#d1fae5', 200: '#a7f3d0', 500: '#10b981', 600: '#059669', 700: '#047857' },
+                        danger: { 100: '#fee2e2', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c' }
+                    },
+                    boxShadow: { 'soft': '0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2px rgba(0,0,0,0.04)', 'card': '0 1px 3px 0 rgba(0,0,0,0.05), 0 1px 2px -1px rgba(0,0,0,0.05)' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: #e8f6f4;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='rgba(13,148,136,0.22)' d='M0,192L48,181.3C96,171,192,149,288,165.3C384,181,480,235,576,234.7C672,235,768,181,864,165.3C960,149,1056,171,1152,181.3C1248,192,1344,192,1392,192L1440,192L1440,320L0,320Z'/%3E%3Cpath fill='rgba(6,182,212,0.18)' d='M0,256L48,245.3C96,235,192,213,288,218.7C384,224,480,256,576,245.3C672,235,768,181,864,170.7C960,160,1056,192,1152,208C1248,224,1344,224,1392,224L1440,224L1440,320L0,320Z'/%3E%3Cpath fill='rgba(45,212,191,0.15)' d='M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,144C672,149,768,203,864,208C960,213,1056,171,1152,154.7C1248,139,1344,149,1392,154.7L1440,160L1440,320L0,320Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 280'%3E%3Cpath fill='rgba(13,148,136,0.12)' d='M0,96L60,112C120,128,240,160,360,154.7C480,149,600,107,720,96C840,85,960,107,1080,122.7C1200,139,1320,149,1380,154.7L1440,160L1440,0L0,0Z'/%3E%3Cpath fill='rgba(6,182,212,0.08)' d='M0,64L60,69.3C120,75,240,85,360,90.7C480,96,600,96,720,85.3C840,75,960,53,1080,58.7C1200,64,1320,96,1380,112L1440,128L1440,0L0,0Z'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 100% 80% at 70% -10%, rgba(13, 148, 136, 0.2), transparent 50%),
+                radial-gradient(ellipse 80% 60% at -10% 50%, rgba(6, 182, 212, 0.14), transparent 45%),
+                radial-gradient(ellipse 60% 80% at 100% 100%, rgba(13, 148, 136, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
+            background-size: 100% 45vh, 100% 35vh, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+            background-position: bottom center, top center, 0 0, 0 0, 0 0, 0 0;
+            background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat;
+        }
+        .nav-item { transition: all 0.2s ease; border-left: 3px solid transparent; }
+        .nav-item.active { background: linear-gradient(135deg, rgba(13, 148, 136, 0.12) 0%, rgba(13, 148, 136, 0.06) 100%); color: #0d9488; border-left-color: #0d9488; }
+        .nav-item:not(.active):hover { background: rgba(241, 245, 249, 0.8); color: #0f766e; }
+        #sidebar { transition: transform 0.25s ease; }
+        @media (max-width: 767px) { #sidebar.sidebar-hidden { transform: translateX(-100%); } }
+        @media (min-width: 768px) { #sidebar.sidebar-hidden { transform: none; } }
+        .sidebar-backdrop.visible { opacity: 1; pointer-events: auto; }
+        .sidebar-brand { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white/95 backdrop-blur-sm border-r border-slate-200/80 flex flex-col sidebar-hidden shadow-soft">
+        <div class="p-6 border-b border-slate-100">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl sidebar-brand flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary-500/25">D</div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-lg tracking-tight">Doctor Assistant</h1>
+                    <p class="text-xs text-slate-500 font-medium">Patient Portal</p>
+                </div>
+            </a>
+        </div>
+        <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+            <a href="/" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg></span>
+                Dashboard
+            </a>
+            <a href="/" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-primary-50 flex items-center justify-center text-primary-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></span>
+                Chat with Assistant
+            </a>
+            <a href="/" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></span>
+                Lab Report
+            </a>
+            <a href="/" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></span>
+                Scan Result
+            </a>
+            <a href="/my_medication" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 font-medium text-sm ml-0.5">
+                <span class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.82c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></span>
+                My Medication
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-100">
+            <a href="/logout" class="block text-center text-sm font-medium text-slate-500 hover:text-primary-600 transition">Log out</a>
+        </div>
+    </aside>
+
+    <button id="menuToggle" type="button" class="md:hidden fixed top-5 left-5 z-50 p-2.5 rounded-xl bg-white border border-slate-200 shadow-soft text-slate-600 hover:bg-slate-50 hover:border-slate-300 transition" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div id="sidebarBackdrop" class="md:hidden fixed inset-0 z-30 bg-slate-900/50 opacity-0 pointer-events-none transition-opacity duration-200 sidebar-backdrop" aria-hidden="true"></div>
+
+    <main class="md:ml-72 min-h-screen flex flex-col">
+        <div class="flex-1 p-6 pt-24 md:pt-8 md:max-w-4xl md:mx-auto w-full">
+
+            <div class="mb-10">
+                <div class="flex items-center gap-4 mb-2">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.82c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">My Medication</h2>
+                        <p class="text-slate-500 mt-0.5 text-[15px]">Your approved medication and doctor’s notes.</p>
+                    </div>
+                </div>
+            </div>
+
+            {% if medication %}
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-success-100 text-success-700 border border-success-200">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Approved by your doctor
+                        </div>
+                        <a href="/my_medication/download" download="medication-report.pdf" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white text-primary-600 border border-primary-200 hover:bg-primary-50 hover:border-primary-300 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition shadow-card">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Download report (PDF)
+                        </a>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+                            <h3 class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Prescribed medication</h3>
+                        </div>
+                        <div class="p-6 text-slate-700 whitespace-pre-line leading-relaxed text-[15px]">{{ medication.medication_suggestion | safe }}</div>
+                        {% if medication.doctor_comment %}
+                        <div class="px-6 pb-6">
+                            <div class="rounded-xl bg-primary-50 border border-primary-100/80 p-5">
+                                <p class="text-xs font-semibold text-primary-700 uppercase tracking-wide mb-2 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                                    Doctor’s note
+                                </p>
+                                <p class="text-slate-700">{{ medication.doctor_comment }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% elif rejected %}
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+                    <div class="p-8 md:p-12 text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-danger-100 flex items-center justify-center mx-auto mb-6 text-danger-600">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">Request not approved</h3>
+                        <p class="text-slate-500 mt-3 max-w-sm mx-auto leading-relaxed">Your medication request was not approved. Please contact your doctor for clarification or next steps.</p>
+                        <a href="/" class="inline-flex items-center gap-2 mt-8 px-6 py-3.5 rounded-xl font-semibold text-white bg-primary-600 hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition shadow-soft">
+                            Back to portal
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+                    <div class="p-8 md:p-12 text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto mb-6 text-slate-400">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.82c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800">No approved medication yet</h3>
+                        <p class="text-slate-500 mt-3 max-w-sm mx-auto leading-relaxed">When your doctor approves your medication, it will appear here. You can chat with the assistant or upload lab or scan results in the meantime.</p>
+                        <a href="/" class="inline-flex items-center gap-2 mt-8 px-6 py-3.5 rounded-xl font-semibold text-white bg-primary-600 hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition shadow-soft">
+                            Back to portal
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            var sidebar = document.getElementById('sidebar');
+            var backdrop = document.getElementById('sidebarBackdrop');
+            if (sidebar.classList.contains('sidebar-hidden')) {
+                sidebar.classList.remove('sidebar-hidden');
+                backdrop.classList.add('visible');
+            } else {
+                sidebar.classList.add('sidebar-hidden');
+                backdrop.classList.remove('visible');
+            }
+        });
+        document.getElementById('sidebarBackdrop').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.add('sidebar-hidden');
+            document.getElementById('sidebarBackdrop').classList.remove('visible');
+        });
+    </script>
+</body>
+</html>

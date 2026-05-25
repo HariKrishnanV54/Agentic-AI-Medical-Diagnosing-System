@@ -1,0 +1,22 @@
+{
+  "patients": {
+    "test_patient": {
+      "password": "pass123",
+      "user_id": "user_test_patient"
+    },
+    "user": {
+      "password": "pass",
+      "user_id": "user_user"
+    }
+  },
+  "doctors": {
+    "test_doctor": {
+      "password": "doc123",
+      "user_id": "doctor_test_doctor"
+    },
+    "HariKrishnan": {
+      "password": "Hari@9020",
+      "user_id": "doctor_HariKrishnan"
+    }
+  }
+}

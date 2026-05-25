@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review &amp; Medication — Doctor Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        primary: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' },
+                        success: { 500: '#10b981', 600: '#059669' },
+                        danger: { 500: '#ef4444', 600: '#dc2626' }
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(0,0,0,0.07), 0 10px 20px -2px rgba(0,0,0,0.04)',
+                        'card': '0 1px 3px 0 rgba(0,0,0,0.05), 0 1px 2px -1px rgba(0,0,0,0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: #e8f6f4;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='rgba(13,148,136,0.22)' d='M0,192L48,181.3C96,171,192,149,288,165.3C384,181,480,235,576,234.7C672,235,768,181,864,165.3C960,149,1056,171,1152,181.3C1248,192,1344,192,1392,192L1440,192L1440,320L0,320Z'/%3E%3Cpath fill='rgba(6,182,212,0.18)' d='M0,256L48,245.3C96,235,192,213,288,218.7C384,224,480,256,576,245.3C672,235,768,181,864,170.7C960,160,1056,192,1152,208C1248,224,1344,224,1392,224L1440,224L1440,320L0,320Z'/%3E%3Cpath fill='rgba(45,212,191,0.15)' d='M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,144C672,149,768,203,864,208C960,213,1056,171,1152,154.7C1248,139,1344,149,1392,154.7L1440,160L1440,320L0,320Z'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 280'%3E%3Cpath fill='rgba(13,148,136,0.12)' d='M0,96L60,112C120,128,240,160,360,154.7C480,149,600,107,720,96C840,85,960,107,1080,122.7C1200,139,1320,149,1380,154.7L1440,160L1440,0L0,0Z'/%3E%3Cpath fill='rgba(6,182,212,0.08)' d='M0,64L60,69.3C120,75,240,85,360,90.7C480,96,600,96,720,85.3C840,75,960,53,1080,58.7C1200,64,1320,96,1380,112L1440,128L1440,0L0,0Z'/%3E%3C/svg%3E"),
+                radial-gradient(ellipse 100% 80% at 70% -10%, rgba(13, 148, 136, 0.2), transparent 50%),
+                radial-gradient(ellipse 80% 60% at -10% 50%, rgba(6, 182, 212, 0.14), transparent 45%),
+                radial-gradient(ellipse 60% 80% at 100% 100%, rgba(13, 148, 136, 0.12), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.06) 1px, transparent 1px);
+            background-size: 100% 45vh, 100% 35vh, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+            background-position: bottom center, top center, 0 0, 0 0, 0 0, 0 0;
+            background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat;
+        }
+        .sidebar-brand { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+
+    <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-soft">
+        <div class="max-w-2xl mx-auto px-6 py-5 flex items-center justify-between">
+            <a href="/doctor" class="inline-flex items-center gap-2 text-slate-600 hover:text-primary-600 font-semibold text-sm transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                Back to requests
+            </a>
+            <div class="w-10 h-10 rounded-xl sidebar-brand flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary-500/25">D</div>
+        </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-6 py-10">
+        <div class="mb-10">
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Medication suggestion</h2>
+            <p class="text-slate-500 mt-1.5 text-[15px]">Review the suggested medication and add your comment, then approve or reject.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden mb-8">
+            <div class="p-6 border-b border-slate-100 bg-slate-50/50">
+                <h3 class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Suggested medication</h3>
+            </div>
+            <div class="p-6 text-slate-700 whitespace-pre-line leading-relaxed text-[15px]">{{ medication_suggestion | safe }}</div>
+        </div>
+
+        <form method="post" action="/doctor/medication_action" class="space-y-6">
+            <input type="hidden" name="filename" value="medication_{{ user_id }}.json">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-6">
+                <label class="block">
+                    <span class="block text-sm font-semibold text-slate-700 mb-2">Doctor comment (optional)</span>
+                    <textarea name="doctor_comment" rows="4" class="block w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 text-[15px] transition" placeholder="Add any notes for the patient..."></textarea>
+                </label>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button type="submit" name="action" value="approve" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-white bg-success-500 hover:bg-success-600 focus:ring-2 focus:ring-success-500 focus:ring-offset-2 transition shadow-soft">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    Approve
+                </button>
+                <button type="submit" name="action" value="reject" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-white bg-danger-500 hover:bg-danger-600 focus:ring-2 focus:ring-danger-500 focus:ring-offset-2 transition shadow-soft">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    Reject
+                </button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
